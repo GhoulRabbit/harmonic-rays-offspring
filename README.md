@@ -1,23 +1,25 @@
-# Offspring along harmonic rays and the dimension of harmonic measure on Galton–Watson trees
+# Offspring averages and harmonic dimension on Galton–Watson trees
 
-Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 26 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 26 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [XeLaTeX source](paper.tex) · [Coefficient check](check_walk.py) · [First edition](https://github.com/GhoulRabbit/harmonic-rays-offspring/tree/v1.0)
 
-We prove Lin’s conjecture on offspring along the harmonic ray versus the biased walk, in strict likelihood-ratio order, and determine the critical dimension deficit for all finite-mean offspring laws with infinite third moment.
+## Offspring along the walk
 
-[Shmalo](https://doi.org/10.5281/zenodo.25232949) established strict increase of harmonic dimension. We answer the rate question in Open Problem 2, disprove the proposed vanishing of the derivative in Problem 3, and answer Problem 4. The near-critical concavity question in Problem 2 and the walk component of Lin’s Question 2 remain open in this paper.
+We prove Lin’s conjecture and both parts of Question 2. Mean offspring increases strictly along the harmonic ray on (0,m) and along the biased walk on [1,m). We also obtain the critical deficit for infinite third moment.
 
-## Verification
+[Version 1](https://github.com/GhoulRabbit/harmonic-rays-offspring/tree/v1.0) established the comparison with the harmonic ray, the monotonicity along that ray, and the dimension results. Version 2 adds the monotonicity of the mean along the walk. The walk proof controls the change of the stationary distribution using two constraints on the escape probability. It does not assume a second moment for the offspring distribution.
 
-Compile paper.tex with XeLaTeX until the references stabilize. The fonts are Times New Roman and TeX Gyre Termes Math. The paper gives mathematical proofs. This version does not include a Lean formalization.
+## Reproduction
+
+Run `python check_walk.py` using Python 3. It expands the two polynomials in the proof of Lemma 4.3 in integer arithmetic. The lower and upper regions have 7,062 and 6,445 nonzero coefficients, respectively, all positive. The other steps of the proof are analytical. Compile paper.tex with XeLaTeX, Times New Roman and TeX Gyre Termes Math.
 
 ## Problem and version links
 
-[Lin, conjecture following Theorem 2 and the first part of Question 2](https://arxiv.org/pdf/1707.01811#page=3) · [Paper page](https://ghoulrabbit.github.io/harmonic-rays-offspring/) · [Version 1.0](https://github.com/GhoulRabbit/harmonic-rays-offspring/tree/v1.0) · [Citation](CITATION.cff)
+[Lin, conjecture following Theorem 2 and both parts of Question 2](https://arxiv.org/pdf/1707.01811#page=3) · [Paper page](https://ghoulrabbit.github.io/harmonic-rays-offspring/) · [Version 2.0](https://github.com/GhoulRabbit/harmonic-rays-offspring/tree/v2.0) · [Citation](CITATION.cff)
 
-On a Galton–Watson tree, how does the offspring distribution along a harmonic ray compare with that along a biased random walk, and how does harmonic dimension behave near criticality? For a nonconstant leafless law with finite mean m, both the ray-to-walk likelihood ratio and the ray likelihood ratio at a larger versus a smaller bias are strictly increasing in the number of children throughout 0 < λ < m. We obtain a sharp equivalent for the dimension deficit if the third moment is infinite, exhibit a power-law family for which the derivative does not tend to zero, and give a relative-error estimate for infinite mean under a finite logarithmic moment.
+How do mean offspring numbers along a harmonic ray and a biased walk compare on a Galton–Watson tree? Do they increase with the bias toward the root? For every nonconstant leafless law of finite mean m, the ray sees strictly more offspring than the walk for 0 < λ < m. This comparison and the ray monotonicity hold in strict likelihood-ratio order. For the walk, the mean increases strictly on [1,m), even for infinite offspring variance. We determine the dimension deficit at criticality for infinite third moment, give a counterexample to convergence of the derivative to zero, and obtain an equivalent for infinite mean under a finite logarithmic moment.
 
-偏向根的随机游走在树上反复往返，最终选定一条通向无穷远的射线。子代数有波动、至少为一且均值有限时，沿这条射线看到的平均子代数严格高于沿游走看到的值，并随偏置增大而严格上升。论文还给出三阶矩无穷时的临界维数亏损等价式和均值无穷时的增长率。
+在每个顶点至少有一个孩子、子代数有波动且均值 m 有限时，游走最终选定的射线经过的顶点平均有更多孩子。偏向根的权重 λ 增大时，射线上的平均子代数在 (0,m) 严格增加，沿整个游走的平均子代数在 [1,m) 严格增加。第二版补上了后一项，覆盖子代方差无穷的情形。
 
-Zirun Nie. Offspring along harmonic rays and the dimension of harmonic measure on Galton–Watson trees. Preprint, version 1.0, 26 December 2026. https://github.com/GhoulRabbit/harmonic-rays-offspring/tree/v1.0
+Zirun Nie. Offspring averages and harmonic dimension on Galton–Watson trees. Preprint, version 2.0, 26 December 2026. https://github.com/GhoulRabbit/harmonic-rays-offspring/tree/v2.0

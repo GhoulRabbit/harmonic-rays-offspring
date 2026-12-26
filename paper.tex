@@ -30,18 +30,18 @@
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\Bin}{Bin}
-\hypersetup{pdftitle={Offspring along harmonic rays and the dimension of harmonic measure on Galton-Watson trees},pdfauthor={Zirun Nie},pdflang={en}}
+\hypersetup{pdftitle={Offspring averages and harmonic dimension on Galton-Watson trees},pdfauthor={Zirun Nie},pdflang={en}}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Offspring along harmonic rays and the dimension of\\
-harmonic measure on Galton--Watson trees\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Offspring averages and harmonic dimension\\
+on Galton--Watson trees\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 26 December 2026
+\vspace{3pt}Version 2.0, 26 December 2026
 \end{center}
 
 \begin{abstract}
-We prove Lin's conjecture comparing the mean offspring along a harmonic ray with that along the biased walk, and answer the harmonic-ray part of his Question 2. Both comparisons hold in strict likelihood-ratio order for every nonconstant leafless offspring law of finite mean. We also determine the asymptotic deficit of harmonic dimension at criticality for every finite-mean law of infinite third moment. For power-law offspring of index between one and two the deficit is linear, answering a question of Shmalo in the negative. For infinite mean and finite logarithmic moment we obtain an equivalent for the excess over the logarithm of the bias. The proofs use a monotone family of Laplace transforms of escape probabilities and an identity that cancels the contribution of a single large child across generations.
+We prove Lin's conjecture comparing offspring averages on a harmonic ray and on the biased walk, and answer both parts of his Question 2. For every nonconstant leafless offspring law of finite mean $m>1$, the ray average is strictly larger throughout $0<\lambda<m$. It increases strictly on this interval, and the walk average increases strictly on $[1,m)$. The first two assertions hold in strict likelihood-ratio order. The walk proof uses two moment constraints on the escape law and an exact polynomial coefficient check. We also determine the asymptotic deficit of harmonic dimension at criticality for every finite-mean law of infinite third moment. For power-law offspring of index between one and two the deficit is linear, answering a question of Shmalo in the negative. For infinite mean and finite logarithmic moment we obtain an equivalent for the excess over the logarithm of the bias. The proofs use a monotone family of Laplace transforms of escape probabilities and an identity that cancels the contribution of a single large child across generations.
 \end{abstract}
 
 \section{Offspring laws and boundary asymptotics}
@@ -62,7 +62,19 @@ are strictly increasing in $k$ on the support of $\nu$. In particular, the almos
 \]
 \end{theorem}
 
-The same strict comparisons hold for any nondecreasing integrable test function nonconstant on the support. The second part of Lin's Question 2 concerns comparison of $W_\lambda$ with $W_\mu$ for $1\le\lambda<\mu<m$. We leave this part open.
+The same strict comparisons hold for any nondecreasing integrable test function nonconstant on the support. For the walk itself, Lin \cite[Theorem 2 and Proposition 9]{Lin} showed that its average starts at $m$, falls below $m$ on $(0,1)$ and returns to $m$ at one. The second part of his Question 2 concerns the range from one to the critical bias.
+
+\begin{theorem}\label{th:walk}
+Suppose $m<\infty$ and $\nu$ is nonconstant. Then
+\[
+ M(\lambda)=\sum_k k W_\lambda(k)
+\]
+is strictly increasing on $[1,m)$ and $M'(\lambda)>0$ for every $1<\lambda<m$.
+\end{theorem}
+
+Version 1.0 appeared under the title \emph{Offspring along harmonic rays and the dimension of harmonic measure on Galton--Watson trees}. Theorem~\ref{th:walk} and its proof in Section~\ref{sec:walk} are new in this version.
+
+The change of the stationary walk law involves two terms of opposite signs. We average the comparison over pairs of offspring numbers and extract the needed sign from the first two moments of escape. This works even for infinite offspring variance. Section~\ref{sec:walk} includes the exact integer calculation used for one scalar inequality. The related monotonicity problem for speed, studied in \cite{Ma,Kort}, concerns a different statistic. In terms of $W_\lambda$ the speed averages $(k-\lambda)/(k+\lambda)$, a bounded function that itself depends on the bias.
 
 Give rays agreeing for exactly $n$ edges distance $e^{-n}$ and denote the almost sure Hausdorff dimension of harmonic measure by $d(\lambda)$. Shmalo \cite[Theorem 1.1]{Sh} proved strict monotonicity of this dimension for nonconstant offspring with finite logarithmic moment, answering the question of Lyons, Pemantle and Peres \cite[Question 3.4]{LPP}. Our dimension results concern the rates at the upper endpoint. Put
 \[
@@ -120,7 +132,7 @@ Attach a parent to the root. Let $X$ be the probability, conditional on the tree
 \]
 The recursion follows by repeating excursions until the first successful exit. The walk is transient \cite{Lyons}, also for infinite mean by truncating the offspring law at a sufficiently large integer. Thus $X>0$ almost surely, and for $\lambda<1$ comparison with a single ray gives $X\ge1-\lambda$. Equality would force a single child at each level along an infinite line, an event of probability zero.
 
-Let $Y$ be an independent copy of $X$ and set $a=\lambda-1$. The stationary formulas of Lin \cite[Proposition 4 and Sections 4--6]{Lin} give the following unnormalized masses for $H_\lambda$ and $W_\lambda$ respectively, when $m<\infty$:
+Let $Y$ be an independent copy of $X$ and set $a=\lambda-1$. The stationary formulas of Lin \cite[Proposition 4 and Sections 4--6]{Lin} give unnormalized masses $H_k,W_k$ for $H_\lambda,W_\lambda$ respectively when $m<\infty$, namely
 \begin{equation}\label{eq:stat}
  H_k=\E\left[\one_{\{\nu=k\}}\frac{YS}{a+Y+S}\right],\qquad
  W_k=\E\left[\one_{\{\nu=k\}}\frac{(\lambda+k)Y}{a+Y+S}\right].
@@ -143,7 +155,7 @@ Write $p_k=\Prob(\nu=k)$ and put $u(t)=\E e^{-tX}$ and $g(t)=\E[Xe^{-tX}]=-u'(t)
  H_k=kp_k\int_0^\infty e^{-at}g(t)^2u(t)^{k-1}\,dt,\qquad
  W_k=(k+\lambda)p_k\int_0^\infty e^{-at}g(t)u(t)^k\,dt.
 \end{equation}
-The ratio $H_k/W_k$ is $k/(k+\lambda)$ times the mean of $g/u$ under the probability density proportional to $e^{-at}gu^k$. The function $g/u$ decreases since its derivative is minus the variance under exponential tilting. Increasing $k$ multiplies the density, up to normalization, by a decreasing power of $u$ in the sense that the factor $u^{\ell-k}$ decreases in $t$ for $\ell>k$. Its covariance with $g/u$ is nonnegative. The prefactor increases strictly, proving the first comparison in Theorem~\ref{th:order}.
+The ratio $H_k/W_k$ is $k/(k+\lambda)$ times the mean of $g/u$ under the probability density proportional to $e^{-at}gu^k$. The function $g/u$ decreases since its derivative is minus the variance under exponential tilting. Passing from $k$ to $\ell>k$ tilts this density by $u^{\ell-k}$, another decreasing function of $t$. Its covariance with $g/u$ is nonnegative. The prefactor increases strictly, proving the first comparison in Theorem~\ref{th:order}.
 
 \section{The offspring law as the bias increases}\label{sec:tilt}
 
@@ -172,13 +184,17 @@ Consider now the tilted mean
 \[
  R(t)=\frac{\E[Xr e^{-tX}]}{g(t)}.
 \]
-Increasing $t$ favors trees with smaller escape. Their sensitivity to bias enters through all descendants, so a comparison at the root alone does not determine the direction of change.
+Increasing $t$ favors trees with smaller escape. Their sensitivity to bias enters through all descendants. Shmalo \cite[Lemma 4.1]{Sh} compares responses under mixtures of rational weights by reversing a step of the ray. For the exponential weights needed here we use a positive kernel that preserves likelihood-ratio order under the recursion.
 
 \begin{proposition}\label{prop:R}
 For each $0<\lambda<m<\infty$, $R(t)$ is nondecreasing on $[0,\infty)$.
 \end{proposition}
 \begin{proof}
-Define $R_n$ with $X_n,r_n$ in place of $X,r$. We induct from $R_0=0$. Under weighting by $X_ne^{-tX_n}$ the mean of $1-X_n$ increases with $t$ by covariance. By \eqref{eq:r}, $R_n$ is this mean times one plus the mean of the selected child's $r_{n-1,i}$, with the latter mean taken after further weighting by $1-X_n$ and choosing child $i$ in proportion to $X_{n-1,i}$. More precisely the second factor is $1+\E_{\rm sel} r_{n-1,i}$.
+Define $R_n$ with $X_n,r_n$ in place of $X,r$. We induct from $R_0=0$. Under weighting by $X_ne^{-tX_n}$ the mean of $1-X_n$ increases with $t$ by covariance. Further weight the tree by $1-X_n$ and choose child $i$ in proportion to $X_{n-1,i}$. Write $\E_{\rm sel}$ for this joint expectation. Equation \eqref{eq:r} factors the tilted response as
+\[
+ R_n(t)=\frac{\E[X_n(1-X_n)e^{-tX_n}]}{\E[X_n e^{-tX_n}]}
+         \bigl(1+\E_{\rm sel} r_{n-1,i}\bigr).
+\]
 
 Write $S_n=\sum_i X_{n-1,i}$. Given $k$ children and summing over their possible selections, the joint weight for the first child by symmetry is proportional to
 \[
@@ -194,7 +210,7 @@ Thus the conditional selected-child mean at $s$ is $R_{n-1}(s)$. The mixing dens
  s e^{-\lambda s}K(\lambda ts)g_{n-1}(s)
  \sum_k kp_k u_{n-1}(s)^{k-1},
 \]
-using the wired analogues of $g,u$. For $t'>t$ the ratio $K(\lambda t's)/K(\lambda ts)$ increases in $s$. Indeed $zK'(z)/K(z)$ is the mean index in the series and its logarithmic derivative with respect to the argument, in the sense of applying $z\,d/dz$ to that mean, is the index variance. The case $t=0$ follows directly. By the induction hypothesis and covariance the selected-child mean increases with $t$. Both factors are nonnegative, so $R_n$ is nondecreasing. Lemma~\ref{lem:der} and its integrable bound give $R_n(t)\to R(t)$.
+using the wired analogues of $g,u$. For $t'>t$ the ratio $K(\lambda t's)/K(\lambda ts)$ increases in $s$. Indeed $zK'(z)/K(z)$ is the mean index under the normalized series weights. Applying $z\,d/dz$ to this mean gives the index variance. The case $t=0$ follows directly. By the induction hypothesis and covariance the selected-child mean increases with $t$. Both factors are nonnegative, so $R_n$ is nondecreasing. Lemma~\ref{lem:der} and its integrable bound give $R_n(t)\to R(t)$.
 \end{proof}
 
 For $k$ in the support let $w_k$ denote the normalized density proportional to $e^{-at}g^2u^{k-1}$. The logarithmic derivative of $H_k$ will involve $(tR)'$, whose monotonicity does not follow from Proposition~\ref{prop:R}. The following estimate on the difference of two tails allows a second integration by parts.
@@ -240,6 +256,159 @@ Subtract \eqref{eq:score} at $\ell>k$ from that at $k$. Integrating first agains
  +\int_0^\infty R'\bigl((1+at)D-tD'\bigr)\,dt .
 \]
 The boundary terms vanish by $D(0)=0$, the rate bound of Lemma~\ref{lem:tails} and the preceding derivative estimates. The second integral is nonnegative by Proposition~\ref{prop:R} and Lemma~\ref{lem:tails}. The first is positive since $\lambda+aR>0$, using Lemma~\ref{lem:der} for $\lambda<1$. Hence $H_\ell/H_k$ increases strictly on either side of one. Continuity at one follows from \eqref{eq:stat}, the bound by one and Lemma~\ref{lem:der}. Normalization cancels in this quotient, which proves the claimed strict order across the entire interval. Taking covariance of an increasing test function with the corresponding likelihood ratio gives the strict mean comparisons.
+\end{proof}
+
+\section{The mean offspring along the walk}\label{sec:walk}
+
+We now prove that the walk average increases strictly on $[1,m)$. In this section $1<\lambda<m<\infty$ and $\nu$ is nonconstant. Put
+\[
+ b=\E X,\quad c=\frac{\E X^2}{b},\quad e=c-b,\quad
+ \alpha=a+c,\quad
+ \gamma=\frac{\lambda c(\alpha+b)}{(\lambda+1)\alpha}.
+\]
+We have $0<b<c<1$ since a constant positive escape in the recursion would force constant offspring. Also $\gamma\le c$ because $\lambda b\le\alpha$.
+
+Write $\rho=g/u$, $\sigma=-g'/g$. Both are strictly decreasing functions of $t$, since their derivatives are negatives of variances under the corresponding tilts. At zero their values are $b,c$ respectively. For $k\ge1$ put
+\[
+ I_k=\int_0^\infty e^{-at}g u^k\,dt,\qquad
+ J_k=\int_0^\infty t e^{-at}g^2 u^{k-1}\,dt .
+\]
+Write $\E_k$ for integration against the probability density $e^{-at}gu^k/I_k$, and set $T_k=\E_k t$. The unnormalized walk mass is $p_k(k+\lambda)I_k$. The factor $k+\lambda$ favors smaller offspring when the bias increases. Our first estimate compares the opposing change of $I_k$ with this effect.
+
+\begin{lemma}\label{lem:walkscore}
+For $1\le k<\ell$,
+\begin{equation}\label{eq:walkscore}
+ \lambda\partial_\lambda\log\frac{(\ell+\lambda)I_\ell}{(k+\lambda)I_k}
+ >
+ \frac{\lambda(\ell-k)}{\gamma(k+\lambda)(\ell+\lambda)}
+ \left(\frac{(\ell+\lambda)J_\ell}{I_\ell}-\gamma\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Using $\lambda\partial_\lambda(g u^k)=-(tgR u^k)'$ and integrating by parts as in \eqref{eq:score} gives
+\[
+ -\lambda\partial_\lambda\log I_k=\E_k[t(\lambda+aR(t))].
+\]
+We need the lower bound $R(0)\ge(1-c)/c$. Indeed the recursion \eqref{eq:r} at infinite depth, tilted by $X$, gives $R(0)=(1-c)(1+\E_{\rm sel} r_i)$. By \eqref{eq:mix} the last mean is a mixture of $R(s)$ with $s\ge0$, hence at least $R(0)$. Since $t(R(t)-R(0))$ increases, tilting by the decreasing factor $u^{\ell-k}$ yields
+\[
+ \lambda\partial_\lambda\log(I_\ell/I_k)
+ \ge (\lambda+aR(0))(T_k-T_\ell)
+ \ge \frac{\alpha}{c}(T_k-T_\ell).
+\]
+
+Let $\rho_k=\E_k[t\rho(t)]/T_k$ and $\sigma_k=\E_k[t\sigma(t)]/T_k$. These increase with $k$ by the same covariance argument. Integrating the derivative of $t e^{-at}g u^k$ gives
+\[
+ T_k^{-1}=a+\sigma_k+k\rho_k<\alpha+kb,\qquad
+ T_k-T_\ell\ge(\ell-k)T_kT_\ell\rho_\ell .
+\]
+Now $T_\ell\rho_\ell=J_\ell/I_\ell$ and
+\[
+ (k+\lambda)T_k>\frac{k+\lambda}{\alpha+kb}
+ \ge\frac{\lambda+1}{\alpha+b}.
+\]
+Combining the estimates and differentiating the prefactors proves \eqref{eq:walkscore}.
+\end{proof}
+
+The bound in \eqref{eq:walkscore} still depends on the larger offspring number. To average it we use two constraints on the law of $x=b\nu$. They come from the first two moments of the escape, which exist even when $\E\nu^2=\infty$.
+
+\begin{lemma}\label{lem:walkmoments}
+Let $\Pi$ be the law of $\nu$ tilted by $(\nu-1)/(\lambda+e+x)$, with $x=b\nu$. For $v=x/(\lambda+x)$ and $\tau=e/(\lambda+e)$ we have
+\begin{equation}\label{eq:momentPi}
+ \E_\Pi[v(1-\tau v)]\ge c.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conditional on $\nu=k$ put $S_k=X_1+\cdots+X_k$. Jensen's inequality with $X_1$ tilted by $X_1/b$ gives
+\[
+ b=\sum_k kp_k\,\E\frac{X_1}{\lambda+S_k}
+ \ge b\,\E\frac{\nu}{\lambda+e+x}.
+\]
+Since $\lambda+e+x=\lambda+c+b(\nu-1)$, the normalizing constant $N=\E[(\nu-1)/(\lambda+e+x)]$ satisfies $N\le\alpha/(\lambda+e)$.
+
+Expand $\E X^2=\E[S^2/(\lambda+S)^2]$. Its diagonal part is bounded by
+\[
+ \E\frac{\sum_i X_i^2}{(\lambda+S)^2}
+ \le c\,\E\frac{S}{(\lambda+S)^2}=\frac{cb(1-c)}{\lambda}.
+\]
+Indeed, conditional on the other entries, $X_i$ and $(\lambda+S)^{-2}$ have nonpositive covariance under the $X_i/b$ tilt. For the off-diagonal part with $k\ge2$, the change of variables $q=-\log u(t)$ gives
+\[
+ \E\frac{X_1X_2}{(\lambda+S_k)^2}
+ =\int_0^\infty t g(t)^2u(t)^{k-2}e^{-\lambda t}\,dt
+ =\int_0^\infty t\rho(t)e^{-kq-\lambda t}\,dq
+ \le\frac{b^2}{(\lambda+kb)^2}.
+\]
+Here $t=t(q)$ in the last integral and $t\rho(t)\le q\le bt$ since $\rho$ decreases. Subtracting the diagonal bound from $bc$ gives
+\[
+ \frac{c\alpha}{\lambda}
+ \le \E\frac{(\nu-1)x}{(\lambda+x)^2}
+ =N\frac{\lambda+e}{\lambda}\,\E_\Pi[v(1-\tau v)] .
+\]
+The bound for $N$ proves \eqref{eq:momentPi}.
+\end{proof}
+
+\begin{lemma}\label{lem:walkscalar}
+Let $\lambda\ge1$, $0<b\le c<1$, and define $a,e,\alpha,\gamma,\tau$ as above. For $x>0$ put $v=x/(\lambda+x)$ and
+\[
+ U=a+2c-b+x,\qquad V=a+b+x,\qquad
+ H(v)=\frac{(\lambda+e+x)x}{V}.
+\]
+Then
+\begin{equation}\label{eq:scalar}
+ H(v)\left(\frac{(x+\lambda b)V}{U^2}-\gamma\right)
+ \ge \frac{\alpha+b}{\alpha}H(c)\bigl(v(1-\tau v)-c\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Coefficient verification of Lemma~\ref{lem:walkscalar}]
+Set $B=b/(1-c)$ and $R=e/(1-c)$. To cover $0<v\le c$ use $v=c/(1+y)$, and for $c\le v<1$ use $v=(c+y)/(1+y)$, with $y\ge0$. All four variables $a,B,R,y$ are nonnegative. Define
+\[
+ \begin{gathered}
+ L=1+a,\quad C=B+R,\quad E=1+C,\quad A=aE+C,\quad T=E(1+y),\\
+ P=C\ \text{or}\ C+Ey,\qquad
+ D=LET+R(T-P),\qquad D_0=LE^2+R,\\
+ Z=BT+(E-B)P,\quad W=aET+Z,\quad W_0=aE^2+BE+(E-B)C,\\
+ U_0=W+2R(T-P).
+ \end{gathered}
+\]
+Thus $v=P/T$, $c=C/E$, $b=B/E$, $V=W/[E(T-P)]$, $U=U_0/[E(T-P)]$. The left side of \eqref{eq:scalar} minus the right side, multiplied by the positive factor
+\[
+ (T-P)W U_0^2(L+1)AEW_0(LE+R)T^2/L ,
+\]
+is the polynomial
+\[
+ \begin{aligned}
+ &LDPW_0\bigl((L+1)AEZW-C(A+B)U_0^2\bigr)(LE+R)T^2\\
+ &\quad -(A+B)D_0 C(T-P)(L+1)W U_0^2
+       \bigl((EP-CT)(LE+R)T-ER P^2\bigr).
+ \end{aligned}
+\]
+Expanding in the four variables gives $7062$ nonzero coefficients for $P=C$ and $6445$ for $P=C+Ey$, all positive. This finite calculation uses only integer arithmetic. For reproducibility, start each variable with coefficient one at the corresponding unit vector in $\mathbb N^4$ and each integer at the zero vector. Add coefficient arrays entrywise and at every multiplication set $h_{\mathbf n}=\sum_{\mathbf i+\mathbf j=\mathbf n} f_{\mathbf i}g_{\mathbf j}$. The accompanying file \texttt{check\_walk.py} carries out precisely this expansion and tests every coefficient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:walk}]
+Put $Z=\sum_k p_k(k+\lambda)I_k$ and $M=\sum_k k W_\lambda(k)$. Differentiating the mean is legitimate locally for $\lambda>1$. Indeed the score of $(k+\lambda)I_k$ is bounded uniformly in $k$ by the bound at $k=1$ for $\E_k[t(\lambda+aR(t))]$ plus one, locally bounded by Lemma~\ref{lem:der} and exponential decay. The masses are at most a constant times $p_k$ by Section~\ref{sec:stat}. Expanding the derivative as a covariance and applying \eqref{eq:walkscore} to each pair gives
+\begin{equation}\label{eq:walksum}
+ \gamma Z^2 M'>
+ \sum_{\ell\ge2} p_\ell\bigl((\ell+\lambda)J_\ell-\gamma I_\ell\bigr)
+ \sum_{k<\ell} p_k I_k(\ell-k)^2 .
+\end{equation}
+The strict inequality uses two distinct support points. Since $\ell J_\ell/I_\ell=\ell T_\ell\rho_\ell\le1$ and $I_\ell\le1/(\ell+1)$, these sums converge absolutely.
+
+Set $x=b\ell$ and use $U,V$ from Lemma~\ref{lem:walkscalar}. By exchangeability and concavity,
+\[
+ I_\ell=\frac1{\ell+1}\E\frac{S_{\ell+1}}{a+S_{\ell+1}}\le\frac bV .
+\]
+Tilting the first two escapes by their product divided by $b^2$ and applying Jensen gives
+\[
+ J_\ell=\E\frac{X_1X_2}{(a+S_{\ell+1})^2}\ge\frac{b^2}{U^2}.
+\]
+Thus the right side of \eqref{eq:walksum} is at least
+\[
+ N\,\E_\Pi\left[
+ D_\nu H(v)\left(\frac{(x+\lambda b)V}{U^2}-\gamma\right)\right],\qquad
+ D_\ell=\sum_{k<\ell} p_k I_k\frac{(\ell-k)^2}{\ell(\ell-1)} .
+\]
+Here $D_\ell$ increases for $\ell\ge2$ since each summand does. By \eqref{eq:scalar} it suffices to show $\E_\Pi[D_\nu(v(1-\tau v)-c)]\ge0$. This follows from Lemma~\ref{lem:walkmoments} and covariance, since $\tau<1/2$ and $v$ increases with $\nu$. All expectations are finite as $D_\ell$ is bounded, $H(v)=O(1+x)$ and the tilt defining $\Pi$ is bounded for fixed bias. This proves $M'>0$ on $(1,m)$. Continuity at one follows from \eqref{eq:stat} by dominated convergence, using the uniform conditional bounds there. The strict increase extends to $[1,m)$.
 \end{proof}
 
 \section{The finite-mean critical deficit}\label{sec:finite}
@@ -419,9 +588,17 @@ For the first estimate bound the expectation above by $\Prob(Z>(1-\eps)x)+e^{-\e
 
 \section*{Acknowledgment}
 
-I asked Astra, an AI assistant from OpenAI, to select a substantial open problem from the literature, pursue a complete solution and check the result against recent work. Astra identified Lin's questions and Shmalo's boundary problems, developed the proofs, checked the estimates and drafted this manuscript.
+I asked Astra, an AI assistant from OpenAI, to select a substantial open problem from the literature, pursue a complete solution and check the result against recent work. Astra identified Lin's questions and Shmalo's boundary problems, developed the proofs, checked the estimates, wrote and ran the integer coefficient verification and drafted this manuscript.
 
 \begin{thebibliography}{9}
+\bibitem{Ma}
+GPT-6 Astra and H. Ma, Monotonicity of the speed of biased random walks on Galton--Watson trees,
+\href{https://hexagonmath.org/pdf/2611.00735v1}{Hexagon 2611.00735v1} (2026).
+
+\bibitem{Kort}
+ChatGPT, directed by I. Kortchemski, The speed of biased random walk on leafless Bienaym\'e trees is monotone,
+\href{https://hexagonmath.org/pdf/2611.00820v1}{Hexagon 2611.00820v1} (2026).
+
 \bibitem{Lin}
 S. Lin, Harmonic measure for biased random walk in a supercritical Galton--Watson tree,
 \emph{Bernoulli} \textbf{25} (2019), 3652--3672. \arxiv{1707.01811}.
