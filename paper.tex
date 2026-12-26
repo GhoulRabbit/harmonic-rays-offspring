@@ -1,0 +1,445 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Bin}{Bin}
+\hypersetup{pdftitle={Offspring along harmonic rays and the dimension of harmonic measure on Galton-Watson trees},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Offspring along harmonic rays and the dimension of\\
+harmonic measure on Galton--Watson trees\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\begin{abstract}
+We prove Lin's conjecture comparing the mean offspring along a harmonic ray with that along the biased walk, and answer the harmonic-ray part of his Question 2. Both comparisons hold in strict likelihood-ratio order for every nonconstant leafless offspring law of finite mean. We also determine the asymptotic deficit of harmonic dimension at criticality for every finite-mean law of infinite third moment. For power-law offspring of index between one and two the deficit is linear, answering a question of Shmalo in the negative. For infinite mean and finite logarithmic moment we obtain an equivalent for the excess over the logarithm of the bias. The proofs use a monotone family of Laplace transforms of escape probabilities and an identity that cancels the contribution of a single large child across generations.
+\end{abstract}
+
+\section{Offspring laws and boundary asymptotics}
+
+Consider a Galton--Watson tree with offspring number $\nu\ge1$ finite almost surely and mean $m>1$. At a vertex with $k$ children the walk assigns weight $\lambda$ to its parent and weight one to each child. At the root it chooses a uniform child. For $0<\lambda<m$ the walk converges to a ray whose conditional law given the tree is harmonic measure. Write $H_\lambda(k)$ for the limiting frequency of vertices with $k$ children on this ray and $W_\lambda(k)$ for the corresponding frequency along the walk, counting every visit.
+
+Lin \cite[Theorem 2]{Lin} proved that for a nonconstant law of finite mean the ray sees more children on average than the walk when $0<\lambda\le1$. He conjectured the same for $1<\lambda<m$. In the latter range both averages exceed $m$, so comparing each with $m$ leaves their order undecided. Lin also asked in Question 2 whether the ray average increases with $\lambda$. We compare the entire laws.
+
+\begin{theorem}\label{th:order}
+Suppose $m<\infty$ and $\nu$ is nonconstant. For $0<\lambda<\mu<m$ both ratios
+\[
+ \frac{H_\lambda(k)}{W_\lambda(k)},\qquad
+ \frac{H_\mu(k)}{H_\lambda(k)}
+\]
+are strictly increasing in $k$ on the support of $\nu$. In particular, the almost sure averages satisfy
+\[
+ \sum_k k W_\lambda(k)<\sum_k k H_\lambda(k)<\sum_k k H_\mu(k)<\infty .
+\]
+\end{theorem}
+
+The same strict comparisons hold for any nondecreasing integrable test function nonconstant on the support. The second part of Lin's Question 2 concerns comparison of $W_\lambda$ with $W_\mu$ for $1\le\lambda<\mu<m$. We leave this part open.
+
+Give rays agreeing for exactly $n$ edges distance $e^{-n}$ and denote the almost sure Hausdorff dimension of harmonic measure by $d(\lambda)$. Shmalo \cite[Theorem 1.1]{Sh} proved strict monotonicity of this dimension for nonconstant offspring with finite logarithmic moment, answering the question of Lyons, Pemantle and Peres \cite[Question 3.4]{LPP}. Our dimension results concern the rates at the upper endpoint. Put
+\[
+ h(t)=\frac{t}{1+t},\qquad G(v)=v+(1-v)\log(1-v),\qquad G(1)=1 .
+\]
+For $m<\infty$ define
+\[
+ A(s)=\E[(\nu-1)h(s\nu)],\qquad B(s)=\E[\nu G(h(s\nu))].
+\]
+The function $A$ increases continuously from zero to $m-1$.
+
+\begin{theorem}\label{th:finite}
+Suppose $m<\infty$ and $\E\nu^3=\infty$. Set $\delta=m-\lambda$ and let $A(s_\delta)=\delta$ for $0<\delta<m-1$. Then
+\begin{equation}\label{eq:finite}
+ \log m-d(\lambda)\sim \frac{B(s_\delta)}{m}\qquad(\lambda\uparrow m).
+\end{equation}
+If $f_2=\E[\nu(\nu-1)]<\infty$, one may replace $s_\delta$ by $\delta/f_2$.
+\end{theorem}
+
+With finite second moment and infinite third moment Shmalo \cite[Theorem 6.2]{Sh} proved that the deficit is $o(\delta)$ and its ratio to $\delta^2$ diverges. Theorem~\ref{th:finite} answers the rate part of his Open Problem 2 without a tail regularity assumption. Concavity near $m$ in that question remains open. His Open Problem 3 asks whether $d'(\lambda)$ tends to zero when only the first moment is finite. The following family gives a negative answer.
+
+\begin{corollary}\label{cor:power}
+Suppose $\Prob(\nu=k)\sim c k^{-1-\alpha}$ with $c>0$ and $1<\alpha<2$. Then
+\begin{equation}\label{eq:power}
+ \lim_{\lambda\uparrow m}\frac{\log m-d(\lambda)}{m-\lambda}
+ =\frac{\int_0^\infty t^{-\alpha}G(h(t))\,dt}
+ {m\int_0^\infty t^{-\alpha}h(t)\,dt}>0.
+\end{equation}
+\end{corollary}
+
+The other endpoint regime in \cite[Open Problem 4]{Sh} is infinite mean. Here the scale is the unique positive solution $t_\lambda$ of
+\[
+ t_\lambda \E h(\nu/t_\lambda)=\lambda .
+\]
+Indeed $t\nu/(t+\nu)$ increases strictly to $\nu$.
+
+\begin{theorem}\label{th:infinite}
+Suppose $m=\infty$ and $\E\log(1+\nu)<\infty$. As $\lambda\to\infty$,
+\begin{equation}\label{eq:infinite}
+ d(\lambda)-\log\lambda
+ =\bigl(1+O(\lambda^{-1})\bigr)
+ \frac{\E[h(\nu/t_\lambda)\log(1+\nu/t_\lambda)]}{\E h(\nu/t_\lambda)} .
+\end{equation}
+\end{theorem}
+
+For example, a power law of index $\alpha\in(0,1)$ gives a finite positive limiting excess, whereas $\Prob(\log\nu>x)\sim c x^{-q}$ with $q>1$ gives $d(\lambda)\sim q\log\lambda/(q-1)$. We prove these statements in Section~\ref{sec:inf}.
+
+For the dimension results one can start with offspring $Z$ allowing leaves and condition on survival. With survival probability $\theta$, use $\nu$ distributed as $\operatorname{Bin}(Z,\theta)$ conditioned to be positive. The tree of infinite descent has this offspring law and mean $\E Z$, since the probability of a positive count is $\theta$. Excursions into finite branches return almost surely and erasing them preserves the limiting ray. This is the reduction of \cite[Section 1]{Sh}.
+
+\section{Stationary formulas and the walk comparison}\label{sec:stat}
+
+Attach a parent to the root. Let $X$ be the probability, conditional on the tree, of never hitting that parent. For independent copies $X_i$ in the child subtrees put
+\[
+ S=\sum_{i=1}^{\nu}X_i,\qquad X=T(S),\qquad T(u)=\frac{u}{\lambda+u}.
+\]
+The recursion follows by repeating excursions until the first successful exit. The walk is transient \cite{Lyons}, also for infinite mean by truncating the offspring law at a sufficiently large integer. Thus $X>0$ almost surely, and for $\lambda<1$ comparison with a single ray gives $X\ge1-\lambda$. Equality would force a single child at each level along an infinite line, an event of probability zero.
+
+Let $Y$ be an independent copy of $X$ and set $a=\lambda-1$. The stationary formulas of Lin \cite[Proposition 4 and Sections 4--6]{Lin} give the following unnormalized masses for $H_\lambda$ and $W_\lambda$ respectively, when $m<\infty$:
+\begin{equation}\label{eq:stat}
+ H_k=\E\left[\one_{\{\nu=k\}}\frac{YS}{a+Y+S}\right],\qquad
+ W_k=\E\left[\one_{\{\nu=k\}}\frac{(\lambda+k)Y}{a+Y+S}\right].
+\end{equation}
+Ergodicity gives the frequencies and the corresponding averages. The first weight is bounded by one. Conditional on $\nu=k$, $a+Y+S\ge(Y+S)/2$ by the single-ray bound when $a<0$, and exchangeability gives $\E[Y/(Y+S)\mid\nu=k]=1/(k+1)$. Thus both laws have finite first moments.
+
+For the dimension we use the probability $Q$ on the pair of trees with density proportional to
+\begin{equation}\label{eq:pair}
+ \frac{YS}{a+Y+S}=\frac{\lambda XY}{a+X+Y-XY}.
+\end{equation}
+By \cite[Lemma 2.1]{Sh}, including the infinite-mean case,
+\begin{equation}\label{eq:d}
+ d(\lambda)=\E_Q\log(\lambda+S)=\log\lambda+\E_Q L(X),
+ \qquad L(x)=-\log(1-x).
+\end{equation}
+Indeed a step to child $i$ has harmonic probability $X_i/S$. Its negative log is $\log(\lambda+S)+\log X-\log X_i$, and the last two terms cancel in the stationary mean.
+
+Write $p_k=\Prob(\nu=k)$ and put $u(t)=\E e^{-tX}$ and $g(t)=\E[Xe^{-tX}]=-u'(t)$. Expanding the reciprocal in \eqref{eq:stat} as a Laplace integral and using independence gives
+\begin{equation}\label{eq:laplace}
+ H_k=kp_k\int_0^\infty e^{-at}g(t)^2u(t)^{k-1}\,dt,\qquad
+ W_k=(k+\lambda)p_k\int_0^\infty e^{-at}g(t)u(t)^k\,dt.
+\end{equation}
+The ratio $H_k/W_k$ is $k/(k+\lambda)$ times the mean of $g/u$ under the probability density proportional to $e^{-at}gu^k$. The function $g/u$ decreases since its derivative is minus the variance under exponential tilting. Increasing $k$ multiplies the density, up to normalization, by a decreasing power of $u$ in the sense that the factor $u^{\ell-k}$ decreases in $t$ for $\ell>k$. Its covariance with $g/u$ is nonnegative. The prefactor increases strictly, proving the first comparison in Theorem~\ref{th:order}.
+
+\section{The offspring law as the bias increases}\label{sec:tilt}
+
+Write $r=-\lambda\partial_\lambda\log X$. We first justify this derivative for finite mean. Stronger smoothness results for escape and dimension appear in \cite{Sh,Sh2}. We give the short first-order argument needed for our tilts.
+
+\begin{lemma}\label{lem:der}
+Suppose $m<\infty$. Almost surely $X$ is continuously differentiable in $\lambda$ on $(0,m)$, and on each compact subinterval $r$ is nonnegative with integrable supremum. For $\lambda<1$ we have $r<\lambda/(1-\lambda)$ almost surely.
+\end{lemma}
+\begin{proof}
+Put escape one at level $n$ and iterate the recursion upwards. The resulting $X_n$ decrease to $X$, since reaching all levels before the parent agrees almost surely with avoiding it. Their logarithmic derivatives $r_n=-\lambda\partial_\lambda\log X_n$ satisfy
+\begin{equation}\label{eq:r}
+ r_n=(1-X_n)\left(1+\frac{\sum_i X_{n-1,i}r_{n-1,i}}{\sum_i X_{n-1,i}}\right),\qquad r_0=0 .
+\end{equation}
+For $\lambda<1$, induction gives $r_n\le\lambda/(1-\lambda)$ because $1-X_n\le\lambda$. The strict bound follows from $X>1-\lambda$ in the limiting recursion.
+
+Fix a compact bias interval with upper endpoint $v<m$. Along a path to level $j$, call a step good if at its starting vertex the sum of the escapes at bias $v$ of the children off that path is at least $\eta$. At a good step every finite-depth return factor in \eqref{eq:r} above the wired level is at most $\rho=v/(v+\eta)<1$. For $D>0$ the expected sum over level-$j$ paths of $e^{-D\#\{\text{good steps}\}}$ is
+\[
+ \left(\sum_{k\ge1}kp_k\,\E\exp\bigl(-D\one_{\{S_{k-1}(v)\ge\eta\}}\bigr)\right)^j,
+\]
+where $S_{k-1}(v)$ sums $k-1$ independent escapes. This follows by conditioning at each step on the offspring and off-path trees. As $\eta\downarrow0$ and $D\uparrow\infty$ the base tends to $p_1<1$ by dominated convergence. Fix parameters with base less than one. For some $\gamma>0$ the probability of a path with fewer than $\gamma j$ good steps decays exponentially in $j$.
+
+Expanding \eqref{eq:r} gives a sum over $1\le j\le n$ of path averages of products of $j$ return factors, using child probabilities proportional to their wired escapes. Each summand is bounded by $\rho^{\gamma j}$ plus the indicator of the exceptional event just estimated. The sum of these bounds over all $j$ is integrable and uniform in $n,\lambda$. Hence $\log X_n$ are equicontinuous on the interval and converge uniformly, almost surely. The same holds simultaneously at every vertex. For each fixed $j$ the path average therefore converges uniformly. The summable bounds give uniform convergence of $r_n$, proving the claims by differentiation of the limit.
+\end{proof}
+
+Consider now the tilted mean
+\[
+ R(t)=\frac{\E[Xr e^{-tX}]}{g(t)}.
+\]
+Increasing $t$ favors trees with smaller escape. Their sensitivity to bias enters through all descendants, so a comparison at the root alone does not determine the direction of change.
+
+\begin{proposition}\label{prop:R}
+For each $0<\lambda<m<\infty$, $R(t)$ is nondecreasing on $[0,\infty)$.
+\end{proposition}
+\begin{proof}
+Define $R_n$ with $X_n,r_n$ in place of $X,r$. We induct from $R_0=0$. Under weighting by $X_ne^{-tX_n}$ the mean of $1-X_n$ increases with $t$ by covariance. By \eqref{eq:r}, $R_n$ is this mean times one plus the mean of the selected child's $r_{n-1,i}$, with the latter mean taken after further weighting by $1-X_n$ and choosing child $i$ in proportion to $X_{n-1,i}$. More precisely the second factor is $1+\E_{\rm sel} r_{n-1,i}$.
+
+Write $S_n=\sum_i X_{n-1,i}$. Given $k$ children and summing over their possible selections, the joint weight for the first child by symmetry is proportional to
+\[
+ kX_{n-1,1}\,\frac{e^{-t S_n/(\lambda+S_n)}}{(\lambda+S_n)^2}.
+\]
+For $z\ge0$ put $K(z)=\sum_{j\ge0}z^j/(j!(j+1)!)$. Termwise integration gives
+\begin{equation}\label{eq:mix}
+ \frac{e^{-tS_n/(\lambda+S_n)}}{(\lambda+S_n)^2}
+ =e^{-t}\int_0^\infty s e^{-(\lambda+S_n)s} K(\lambda ts)\,ds.
+\end{equation}
+Thus the conditional selected-child mean at $s$ is $R_{n-1}(s)$. The mixing density is proportional to
+\[
+ s e^{-\lambda s}K(\lambda ts)g_{n-1}(s)
+ \sum_k kp_k u_{n-1}(s)^{k-1},
+\]
+using the wired analogues of $g,u$. For $t'>t$ the ratio $K(\lambda t's)/K(\lambda ts)$ increases in $s$. Indeed $zK'(z)/K(z)$ is the mean index in the series and its logarithmic derivative with respect to the argument, in the sense of applying $z\,d/dz$ to that mean, is the index variance. The case $t=0$ follows directly. By the induction hypothesis and covariance the selected-child mean increases with $t$. Both factors are nonnegative, so $R_n$ is nondecreasing. Lemma~\ref{lem:der} and its integrable bound give $R_n(t)\to R(t)$.
+\end{proof}
+
+For $k$ in the support let $w_k$ denote the normalized density proportional to $e^{-at}g^2u^{k-1}$. The logarithmic derivative of $H_k$ will involve $(tR)'$, whose monotonicity does not follow from Proposition~\ref{prop:R}. The following estimate on the difference of two tails allows a second integration by parts.
+
+\begin{lemma}\label{lem:tails}
+For $k<\ell$ and $\lambda\ne1$ set $D(t)=\int_t^\infty(w_k-w_\ell)(s)\,ds$. Then for $t>0$
+\[
+ D(t)>0,\qquad tD'(t)\le(1-|a|t)D(t).
+\]
+\end{lemma}
+\begin{proof}
+Let $X_1^*,X_2^*$ be independent copies of $X$ biased by $X/\E X$, independent also of the ordinary copies $X_i$. Put
+\[
+ U=a+X_1^*+X_2^*+\sum_{i=1}^{k-1}X_i,\qquad V=\sum_{i=k}^{\ell-1} X_i.
+\]
+Then $U\ge |a|$ by the single-ray bound, and $V>0$. The density $w_k$ is a mixture of exponential densities of rate $U$ with mixing law tilted by $1/U$. For $w_\ell$ the rate is $U+V$ and the tilt is $1/(U+V)$. Under the latter tilt the marginal of $U$ is reweighted from the former by a factor proportional to $\E[U/(U+V)\mid U]$, increasing in $U$ by independence. Couple these marginals in increasing order by quantiles, then sample $V$ conditionally under the latter tilt. This gives coupled rates $U_k<U_\ell$ almost surely. Consequently
+\[
+ \frac{D(t)}{t}=\E\int_{U_k}^{U_\ell} e^{-rt}\,dr.
+\]
+Differentiation gives the estimate since every rate in this interval is at least $|a|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:order}]
+The walk comparison was proved in Section~\ref{sec:stat}. For the other comparison fix $\lambda\ne1$ and use primes for $t$-derivatives. By Lemma~\ref{lem:der},
+\[
+ \lambda\partial_\lambda u=tgR,\qquad \lambda\partial_\lambda g=-(tgR)' .
+\]
+In differentiating \eqref{eq:laplace}, the two terms from $g^2u^{k-1}$ combine by
+\[
+ 2(tgR)'gu^{k-1}-(k-1)tR g^3u^{k-2}
+ =(tR g^2u^{k-1})'+(tR)'g^2u^{k-1}.
+\]
+Integrating the first derivative by parts yields
+\begin{equation}\label{eq:score}
+ -\lambda\partial_\lambda\log H_k
+ =\int_0^\infty \bigl((tR)' +t(\lambda+aR)\bigr)w_k(t)\,dt .
+\end{equation}
+All differentiations under the integrals are justified locally away from $\lambda=1$. Indeed for $\lambda>1$ the factor $e^{-at}$ gives exponential decay, and for $\lambda<1$ each of the $k+1$ escape factors in the Laplace product contributes at least the decay $e^{-(1-\lambda)t}$. Differentiation costs at most a linear factor in $t$ times integrable bounds from Lemma~\ref{lem:der}. At fixed bias, $R,R',R''=O_\eps(e^{\eps t})$ for every $\eps>0$. To see this, with $b_0=\operatorname{ess\,inf} X$ the numerator is bounded by $\E r\,e^{-b_0t}$ and the denominator below by $c_\eps e^{-(b_0+\eps)t}$ for $c_\eps>0$. The absolute derivatives of either Laplace transform are bounded by the transform itself.
+
+Subtract \eqref{eq:score} at $\ell>k$ from that at $k$. Integrating first against $-D'$ and then integrating the term $tR''D$ by parts gives
+\[
+ \int_0^\infty (\lambda+aR)D\,dt
+ +\int_0^\infty R'\bigl((1+at)D-tD'\bigr)\,dt .
+\]
+The boundary terms vanish by $D(0)=0$, the rate bound of Lemma~\ref{lem:tails} and the preceding derivative estimates. The second integral is nonnegative by Proposition~\ref{prop:R} and Lemma~\ref{lem:tails}. The first is positive since $\lambda+aR>0$, using Lemma~\ref{lem:der} for $\lambda<1$. Hence $H_\ell/H_k$ increases strictly on either side of one. Continuity at one follows from \eqref{eq:stat}, the bound by one and Lemma~\ref{lem:der}. Normalization cancels in this quotient, which proves the claimed strict order across the entire interval. Taking covariance of an increasing test function with the corresponding likelihood ratio gives the strict mean comparisons.
+\end{proof}
+
+\section{The finite-mean critical deficit}\label{sec:finite}
+
+Assume $1<m<\infty$ and let $\lambda\uparrow m$. All estimates below hold for $\lambda$ sufficiently close to $m$, so $a=\lambda-1$ stays bounded away from zero. Write $b=\E X$, $\delta=m-\lambda$ and $\Delta=\log m-d(\lambda)$. Taking expectations in $X/(1-X)=S/\lambda$ gives
+\begin{equation}\label{eq:moment}
+ \E\frac{X^2}{1-X}=\frac{b\delta}{\lambda},\qquad
+ b^2\le\E X^2\le\frac{b\delta}{\lambda}.
+\end{equation}
+
+\begin{proposition}\label{prop:approx}
+For every finite mean $m>1$, with $s=b/a$,
+\begin{equation}\label{eq:approx}
+ \delta=A(s)+O(\delta^2),\qquad
+ \Delta=\frac{B(s)}{m}+O(\delta^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\E_*$ denote expectation for independent $X,Y$ each tilted by its value divided by $b$. Under this law $\E_* X\le\delta/\lambda$ and $\E_*[X/(1-X)]=\delta/\lambda$ by \eqref{eq:moment}. Formula \eqref{eq:pair} reweights the pair by $a/(a+X+Y-XY)$ with normalizing constant $1+O(\delta)$. Replacing $Y$ by zero in this weight changes the numerator for $\E_Q L(X)$ by at most $C\E_*[Y L(X)]=O(\delta^2)$ since $L(X)\le X/(1-X)$. The normalization contributes the same order of error. Consequently \eqref{eq:d} and $\log(m/\lambda)=\delta/\lambda+O(\delta^2)$ give
+\begin{equation}\label{eq:Fs}
+ \frac{\delta}{\lambda}=b^{-1}\E F_2(X),\qquad
+ \Delta=b^{-1}\E F_3(X)+O(\delta^2),
+\end{equation}
+where
+\[
+ F_2(x)=\frac{x^2}{1-x},\qquad
+ F_3(x)=F_2(x)-\frac{ax}{a+x}L(x).
+\]
+
+A direct replacement of $S$ by $\nu b$ inside $F_3(T(S))$ would miss the event that just one child has unusually large escape. Its effect survives several iterations of $T$. We first remove the contribution of a single child by an identity. For $G_2(v)=v$ and $G_3(v)=G(v)$ put
+\[
+ J_i(t)=\frac{t}{\lambda}G_i(h(t/a)),\qquad i=2,3.
+\]
+Then
+\begin{equation}\label{eq:resolve}
+ F_i(T(t))=J_i(t)-\lambda J_i(T(t)).
+\end{equation}
+For $i=2$ both sides are $t^2/(\lambda(\lambda+t))$. For $i=3$ use
+\[
+ J_2(t)-J_3(t)=\frac{at}{\lambda(a+t)}\log(1+t/a),\quad
+ \frac{T(t)}{a+T(t)}=\frac{t}{\lambda(a+t)},\quad
+ \frac{1+t/a}{1+T(t)/a}=1+t/\lambda .
+\]
+Since $0\le J_i(t)\le t/\lambda$ and $J_i(x)\le C x^2$ for $0\le x\le1$, all terms below are integrable. Taking expectations in \eqref{eq:resolve},
+\begin{equation}\label{eq:subtract}
+ \E F_i(X)=\E\left[J_i(S)-\sum_{j=1}^{\nu}J_i(X_j)\right]
+             +\delta\,\E J_i(X).
+\end{equation}
+The last term is $O(b\delta^2)$ by \eqref{eq:moment}.
+
+For $J=J_2,J_3$ both $J''$ and $J'''$ are uniformly bounded on $[0,\infty)$, as follows by differentiating the displayed formulas for $J_2$ and $J_2-J_3$. In particular,
+\[
+ |J''(u+x)-J''(x)|\le C\min(u,1)\qquad(u,x\ge0).
+\]
+Condition on $\nu=k$ and replace the $X_j$ by $b$ one at a time in the bracket of \eqref{eq:subtract}. Given the sum $u$ of all other entries at the current step, the variable part is $J(u+x)-J(x)$. Taylor expansion at $x=b$ has mean-zero linear term by independence. The absolute change in conditional expectation after averaging over $u$ is at most $C\E X^2\min((k-1)b,1)$ by concavity of the minimum. The sum over all steps and $k$ is $O(b\delta^2)$ because
+\begin{equation}\label{eq:min}
+ \frac{b\delta}{\lambda}=\E\frac{S^2}{\lambda(\lambda+S)}
+ \ge \E\frac{(\nu b)^2}{\lambda(\lambda+\nu b)}
+ \ge c b\,\E[\nu\min(\nu b,1)] .
+\end{equation}
+Here the middle inequality is conditional Jensen for a convex function. In particular the replacement error uses no second moment of $\nu$.
+
+Substituting back gives
+\[
+ b^{-1}\E F_i(X)
+ =\lambda^{-1}\E\bigl[\nu\{G_i(h(s\nu))-G_i(h(s))\}\bigr]+O(\delta^2).
+\]
+For $i=2$ the expectation equals $A(s)/(1+s)$. For $i=3$, $G(h(s))=O(s^2)$ and $B(s)=O(\delta)$ by \eqref{eq:min} and $G(v)\le v$. Since $s=O(\delta)$, \eqref{eq:Fs} now gives \eqref{eq:approx}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+For $0\le v\le1$,
+\[
+ \tfrac12 v^2\le G(v)=\sum_{j\ge2}\frac{v^j}{j(j-1)}\le v^2 .
+\]
+Thus $B(s)/s^2\to\infty$ by Fatou's lemma when $\E\nu^3=\infty$. For each fixed $K$, Cauchy--Schwarz gives
+\[
+ A(s)\le C_Ks+\bigl(2\E[\nu\one_{\{\nu>K\}}]\,B(s)\bigr)^{1/2}.
+\]
+Let $s\downarrow0$ and then $K\uparrow\infty$ to obtain $A(s)^2=o(B(s))$. This makes the additive error in \eqref{eq:approx} negligible both at $s=b/a$ and at $s_\delta$.
+
+It remains to control the inversion of $A$, which may vary very slowly. Since at least one fixed $k\ge2$ has $p_k>0$, its summand in $A$ has derivative bounded below near zero. Hence $|s-s_\delta|=O(\delta^2)$ by \eqref{eq:approx}. Monotonicity of every summand gives the stronger weighted estimate
+\[
+ \E\bigl[\nu |h(s\nu)-h(s_\delta\nu)|\bigr]
+ \le 2|A(s)-A(s_\delta)|+p_1|s-s_\delta|=O(\delta^2).
+\]
+Although $G'$ is unbounded near one, the partial sums of the displayed series for $G$ are Lipschitz and approximate $G$ with uniformly vanishing relative error, since the tail after degree $N$ is at most $v^2/N$. For each fixed $N$ the weighted expectations of the two partial sums differ by $O_N(\delta^2)$. Taking $\delta\downarrow0$ and then $N\uparrow\infty$ gives $B(s)\sim B(s_\delta)$. This proves \eqref{eq:finite}.
+
+For finite $f_2$, dominated convergence gives $A(s)/s\to f_2$. Finally $G(h(t))$ has bounded logarithmic derivative with respect to $\log t$, since
+\[
+ 0\le \frac{t(d/dt) G(h(t))}{G(h(t))}
+ =\frac{t\log(1+t)}{(1+t)^2G(h(t))}\le 2.
+\]
+The resulting uniform multiplicative comparison gives $B(s_\delta)\sim B(\delta/f_2)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:power}]
+For $p_k\sim ck^{-1-\alpha}$, $1<\alpha<2$, Riemann sums give
+\[
+ A(s)\sim cs^{\alpha-1}\int_0^\infty t^{-\alpha}h(t)\,dt,\qquad
+ B(s)\sim cs^{\alpha-1}\int_0^\infty t^{-\alpha}G(h(t))\,dt .
+\]
+Indeed the subtraction $\E h(s\nu)$ in $A$ costs at most $ms$, and the summands after rescaling are dominated at zero and infinity by constant multiples of $t^{1-\alpha}$ and $t^{-\alpha}$ respectively. Summing these powers bounds both discarded tails uniformly. Taking the ratio at $s_\delta$ proves \eqref{eq:power}. Extend $d$ to $m$ by its limit $\log m$ from Theorem~\ref{th:finite}. The mean value theorem and differentiability on $(0,m)$ \cite[Theorem 1.1]{Sh} rule out $d'(\lambda)\to0$.
+\end{proof}
+
+For $2<\alpha<3$ the same calculation for $B$ gives
+\[
+ \log m-d(\lambda)\sim
+ \frac{c}{m}\left(\frac{\delta}{f_2}\right)^{\alpha-1}
+ \int_0^\infty t^{-\alpha}G(h(t))\,dt ,
+\]
+using $G(h(t))\le t^2$ at zero.
+
+\section{Infinite mean and large bias}\label{sec:inf}
+
+Assume $m=\infty$ and $\E\log(1+\nu)<\infty$. Use again $b=\E X$, and set
+\[
+ T_0=\lambda/b,\qquad M_2=\E X^2,\qquad
+ H_2(t)=\E h(\nu/t)^2,\qquad J(u)=h(u)\log(1+u).
+\]
+At large bias the pair weight in \eqref{eq:pair} differs from $XY$ by a uniform relative error $O(\lambda^{-1})$. Hence \eqref{eq:d} gives
+\begin{equation}\label{eq:infpair}
+ d(\lambda)-\log\lambda
+ =\bigl(1+O(\lambda^{-1})\bigr)b^{-1}\E J(S/\lambda).
+\end{equation}
+All logarithmic expectations here are finite because $S\le\nu$.
+
+The scale $T_0$ still involves the escape law. The derivative of $t\E h(\nu/t)$ can be arbitrarily small at large $t$. To locate $T_0$ we measure the error of the escape equation in units of precisely this derivative.
+
+\begin{lemma}\label{lem:inf}
+For $\phi=h,h^2,J$,
+\[
+ \left|\E\phi(S/\lambda)-\E\phi(\nu/T_0)\right|
+ \le C\frac{M_2}{b\lambda}\E h(\nu/T_0).
+\]
+\end{lemma}
+\begin{proof}
+Each function has bounded first derivative and $|\phi''(z)|\le C/(1+z)$ on $[0,\infty)$. Therefore
+\[
+ |\phi(y)-\phi(t)-\phi'(t)(y-t)|\le C\frac{(y-t)^2}{1+t}.
+\]
+Use Taylor's formula if $|y-t|\le(1+t)/2$ and the first derivative bound otherwise. Conditional on $\nu$, $S/\lambda$ has mean $t=\nu/T_0$ and variance at most $\nu M_2/\lambda^2=tM_2/(b\lambda)$. Taking conditional expectations and then averaging proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:infinite}]
+Since $M_2\le b$, Lemma~\ref{lem:inf} for $h$ gives $\E h(\nu/T_0)\le2b$ for all sufficiently large $\lambda$. The three errors in the lemma are thus $O(M_2/\lambda)$. Applying this to $h^2$ gives $M_2=(1+O(\lambda^{-1}))H_2(T_0)$. In particular
+\begin{equation}\label{eq:inftwo}
+ |b-\E h(\nu/T_0)|+
+ |\E J(S/\lambda)-\E J(\nu/T_0)|\le C H_2(T_0)/\lambda .
+\end{equation}
+Both errors are relative $O(\lambda^{-1})$ since $J\ge h^2$ and $h\ge h^2$.
+
+Write $F(t)=t\E h(\nu/t)$. Differentiation under the expectation gives $F'(t)=H_2(t)$, the pointwise derivative being bounded by one. Since $T_0 b=\lambda$, \eqref{eq:inftwo} yields
+\[
+ |F(T_0)-\lambda|\le C T_0 H_2(T_0)/\lambda .
+\]
+On $[T_0/2,2T_0]$ we have $H_2(t)\ge H_2(T_0)/4$ by direct comparison. Integrating first to the endpoints places $t_\lambda$ inside this interval for large $\lambda$, and then integrating to $t_\lambda$ gives $t_\lambda/T_0=1+O(\lambda^{-1})$. Both $h$ and $J$ have logarithmic derivatives with respect to $\log t$ between zero and two, using $\log(1+t)\ge h(t)$. We can therefore replace $T_0$ by $t_\lambda$ in the two expectations of \eqref{eq:inftwo} with relative error $O(\lambda^{-1})$. Substitution in \eqref{eq:infpair} proves the theorem.
+\end{proof}
+
+\subsection{Two growth regimes}
+
+For $p_k\sim c k^{-1-\alpha}$ with $0<\alpha<1$, Theorem~\ref{th:infinite} gives
+\[
+ d(\lambda)-\log\lambda\longrightarrow
+ \frac{\int_0^\infty u^{-1-\alpha}J(u)\,du}
+ {\int_0^\infty u^{-1-\alpha}h(u)\,du}.
+\]
+Indeed for either function $\phi$ the expectation $\E\phi(\nu/t)$ is asymptotic to $ct^{-\alpha}\int_0^\infty u^{-1-\alpha}\phi(u)\,du$ by Riemann sums. The tails are controlled as in Corollary~\ref{cor:power}, using $O(u^{-\alpha})$ at zero and $O(u^{-1-\alpha}\log(2u))$ at infinity.
+
+For $Z=\log\nu$ with $\Prob(Z>x)\sim c x^{-q}$, $q>1$, put $x=\log t$. We have
+\[
+ \E h(e^{Z-x})\sim c x^{-q},\qquad
+ \E J(e^{Z-x})\sim \frac{c}{q-1}x^{1-q}.
+\]
+For the first estimate bound the expectation above by $\Prob(Z>(1-\eps)x)+e^{-\eps x}$ and below by $h(e^{\eps x})\Prob(Z>(1+\eps)x)$, then send $\eps$ to zero. For the second, $|J(e^y)-\max(y,0)|\le C(1+|y|)e^{-|y|}$. Splitting at $Z=x/2$ gives an expected error $O(x^{-q}+xe^{-x/2})$. Integrating the tail of $Z$ gives the claimed main term. The scale equation implies $\log t_\lambda\sim\log\lambda$, so \eqref{eq:infinite} yields $d(\lambda)\sim q\log\lambda/(q-1)$.
+
+\section*{Acknowledgment}
+
+I asked Astra, an AI assistant from OpenAI, to select a substantial open problem from the literature, pursue a complete solution and check the result against recent work. Astra identified Lin's questions and Shmalo's boundary problems, developed the proofs, checked the estimates and drafted this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Lin}
+S. Lin, Harmonic measure for biased random walk in a supercritical Galton--Watson tree,
+\emph{Bernoulli} \textbf{25} (2019), 3652--3672. \arxiv{1707.01811}.
+
+\bibitem{Lyons}
+R. Lyons, Random walks and percolation on trees,
+\emph{Ann. Probab.} \textbf{18} (1990), 931--958.
+
+\bibitem{LPP}
+R. Lyons, R. Pemantle and Y. Peres, Unsolved problems concerning random walks on trees,
+\emph{IMA Vol. Math. Appl.} \textbf{84} (1997), 223--238.
+
+\bibitem{Sh}
+Y. Shmalo, The dimension of harmonic measure on Galton--Watson trees increases strictly with the bias,
+preprint (2026). \href{https://doi.org/10.5281/zenodo.25232949}{doi:10.5281/zenodo.25232949}.
+
+\bibitem{Sh2}
+Y. Shmalo, Escape, speed and harmonic dimension on Galton--Watson trees,
+preprint (2026). \href{https://doi.org/10.5281/zenodo.25625532}{doi:10.5281/zenodo.25625532}.
+\end{thebibliography}
+\end{document}

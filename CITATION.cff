@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+title: "Offspring along harmonic rays and the dimension of harmonic measure on Galton–Watson trees"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/GhoulRabbit/harmonic-rays-offspring"
+url: "https://ghoulrabbit.github.io/harmonic-rays-offspring/"
+preferred-citation:
+  type: report
+  title: "Offspring along harmonic rays and the dimension of harmonic measure on Galton–Watson trees"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/harmonic-rays-offspring/tree/v1.0"
